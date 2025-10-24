@@ -2,37 +2,364 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
 .App-header {
   background-color: #282c34;
-  min-height: 100vh;
+  padding: 20px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+main {
+  padding: 20px;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+}
+
+.stock-chart {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chart-controls {
+  margin-bottom: 20px;
+}
+
+.symbol-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 10px;
+}
+
+.symbol-input {
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 120px;
+  text-transform: uppercase;
+}
+
+.go-button {
+  padding: 8px 16px;
+  font-size: 16px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.go-button:hover {
+  background-color: #1565c0;
+}
+
+.go-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.timeframe-buttons {
+  display: inline-flex;
+  gap: 5px;
+  margin: 0 10px;
+}
+
+.timeframe-button {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeframe-button:hover {
+  background-color: #f5f5f5;
+}
+
+.timeframe-button.active {
+  background-color: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.refresh-button {
+  padding: 8px 16px;
+  font-size: 14px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.refresh-button:hover {
+  background-color: #45a049;
+}
+
+.chart-controls {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  padding: 12px;
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef5350;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.error-message button {
+  padding: 6px 12px;
+  background-color: #ef5350;
   color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-.App-link {
-  color: #61dafb;
+.error-message button:hover {
+  background-color: #d32f2f;
 }
 
-@keyframes App-logo-spin {
+.loading-message {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+.chart-container {
+  margin: 0 auto 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.analysis-panel {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.analysis-panel h3 {
+  margin: 0 0 15px;
+  color: #333;
+  font-size: 18px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+.analysis-content {
+  font-size: 14px;
+  color: #666;
+}
+
+.analysis-header {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.analysis-header.pullback {
+  color: #ef5350;
+}
+
+.analysis-header.uptrend {
+  color: #26a69a;
+}
+
+.analysis-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.analysis-content li {
+  padding: 5px 0;
+  color: #555;
+}
+
+.peak-target {
+  margin: 15px 0;
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.price-stats {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.price-stats p {
+  margin: 5px 0;
+  color: #333;
+}
+
+.market-analysis-container {
+  margin: 30px auto;
+  max-width: 800px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.analysis-title {
+  color: #1976d2;
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.analysis-section {
+  margin-bottom: 25px;
+}
+
+.analysis-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.analysis-card h4 {
+  color: #333;
+  font-size: 18px;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e3f2fd;
+}
+
+.market-status {
+  border-left: 5px solid #2196f3;
+}
+
+.price-projections {
+  border-left: 5px solid #4caf50;
+}
+
+.narrative-text {
+  color: #37474f;
+  line-height: 1.8;
+  font-size: 16px;
+  margin: 0;
+  text-align: justify;
+  letter-spacing: 0.3px;
+}
+
+/* Add smooth transition when cards appear */
+.analysis-card {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.targets-header {
+  font-weight: 600;
+  color: #2196f3;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+.projected-targets {
+  margin-top: 15px;
+}
+
+.projected-targets p {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.projected-targets ul {
+  background-color: white;
+  border-radius: 4px;
+  padding: 10px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.projected-targets li {
+  padding: 8px !important;
+  border-radius: 4px;
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+.projected-targets li.conservative {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.projected-targets li.moderate {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.projected-targets li.aggressive {
+  background-color: #fce4ec;
+  color: #c2185b;
+}
+
+.chart-container {
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.error-message button {
+  background-color: #c62828;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.loading-message {
+  padding: 20px;
+  text-align: center;
+  color: #666;
 }
